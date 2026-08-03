@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fake Rider Motoparts and Accessories — Book Your Appointment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;0,900;1,400&family=Barlow+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Split from the former single css/style.css — kept in page-visual order -->
+  <link rel="stylesheet" href="css/site/base.css" />
+  <link rel="stylesheet" href="css/site/nav.css" />
+  <link rel="stylesheet" href="css/site/hero.css" />
+  <link rel="stylesheet" href="css/site/layout.css" />
+  <link rel="stylesheet" href="css/site/shop.css" />
+  <link rel="stylesheet" href="css/site/about.css" />
+  <link rel="stylesheet" href="css/site/booking.css" />
+  <link rel="stylesheet" href="css/site/lookup.css" />
+  <link rel="stylesheet" href="css/site/footer.css" />
+  <link rel="stylesheet" href="css/site/misc.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════ LOADER ══ -->
+<div id="loader">
+  <div class="loader-inner">
+    <div class="loader-logo">RIDER</div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ NAV ══ -->
+<nav id="navbar">
+  <div class="nav-container">
+    <a href="#hero" class="nav-logo">
+      <span class="logo"><img src="uta.jpg" alt="LOGO" /></span>
+      <span class="logo-text">TATO<em>MOTORPARTS</em></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#parts">Shop</a></li>
+      <li><a href="#book">Book Now</a></li>
+      <li><a href="#lookup">My Booking</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <a href="#book" class="nav-cta">Book Appointment</a>
+    <button class="nav-burger" id="navBurger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>  X
+  <div class="nav-mobile" id="navMobile">
+    <a href="#parts">Shop</a>
+    <a href="#book">Book Now</a>
+    <a href="#lookup">My Booking</a>
+    <a href="#about">About</a>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════ HERO ══ -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">🏍️ TATO Motorcycle Shop</div>
+    <h1 class="hero-title">
+      <span class="line-1">YOUR RIDE.</span>
+      <span class="line-2">OUR <em>PASSION.</em></span>
+    </h1>
+    <p class="hero-sub">Professional motorcycle repair, upgrades, accessories &amp; maintenance. Book your slot in under 2 minutes.</p>
+    <div class="hero-actions">
+      <a href="#book" class="btn-primary">Book an Appointment</a>
+      <a href="#services" class="btn-ghost">Explore Services</a>
+    </div>
+    
+  </div>
+  <div class="hero-visual">
+    <div class="hero-bike-wrap">
+      <img src="st.jpeg" alt="Shop" class="hero-bike" />
+      <div class="hero-ring r1"></div>
+      <div class="hero-ring r2"></div>
+      <div class="hero-ring r3"></div>
+    </div>
+  </div>
+  <div class="hero-scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════ SERVICES & PARTS ══ -->
+<section id="services">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">WHAT WE OFFER</div>
+      <h2>Services <em>&amp;</em> Parts <em>&amp;</em> Accessories</h2>
+      <p>Expert repairs and trusted gear — everything your ride needs, in one place.</p>
+    </div>
+
+    <div class="sp-tabs">
+      <button class="sp-tab active" data-sptab="services">Services</button>
+      <button class="sp-tab" data-sptab="parts" id="parts">Parts &amp; Accessories</button>
+    </div>
+
+    <div class="sp-panel" data-sppanel="services">
+      <div class="services-filter">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="repair">Repair</button>
+        <button class="filter-btn" data-filter="upgrade">Upgrades</button>
+        <button class="filter-btn" data-filter="accessories">Accessories</button>
+        <button class="filter-btn" data-filter="maintenance">Maintenance</button>
+      </div>
+      <div class="services-grid" id="servicesGrid">
+        <!-- Injected by JS -->
+        <div class="services-loading">Loading services…</div>
+      </div>
+    </div>
+
+    <div class="sp-panel" data-sppanel="parts" hidden>
+      <div class="products-filter">
+        <button class="filter-btn active" data-pfilter="all">All</button>
+        <button class="filter-btn" data-pfilter="upgrades">Upgrades</button>
+        <button class="filter-btn" data-pfilter="accessories">Accessories</button>
+        <button class="filter-btn" data-pfilter="parts">Parts</button>
+        <button class="filter-btn" data-pfilter="maintenance">Maintenance</button>
+      </div>
+      <div class="products-grid" id="productsGrid">
+        <div class="services-loading">Loading products…</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ ABOUT ══ -->
+<section id="about">
+  <div class="container">
+
+    <!-- Visit Us Panel — background is a placeholder for now.
+         TO ADD YOUR SHOP PHOTO LATER:
+         1) Drop your image file into this same project folder (e.g. shop-photo.jpg)
+         2) Open css/style.css, find ".about-visit-bg" and add:
+                background-image: url('shop-photo.jpg');
+                background-size: cover;
+                background-position: center;
+         3) You can then delete/hide the .about-visit-placeholder block below. -->
+    <div class="about-visit">
+      <div class="about-visit-bg">
+        <div class="about-visit-placeholder">
+          <span class="about-visit-placeholder-icon">📷<img src="st.jpeg" alt="about"/></span>
+          <span>Shop photo coming soon</span>
+        </div>
+      </div>
+      <div class="about-visit-overlay"></div>
+      <div class="about-visit-content">
+        <div class="section-tag">VISIT US</div>
+        <h3 class="about-shop-name">Fake Rider Motoparts and Accessories</h3>
+        <p class="about-shop-address">📍 Near Tagbilaran-Baclayon Border, Purok Bangkal, Sta. Cruz, Baclayon, Tagbilaran City, 6302 Bohol</p>
+        <a href="https://www.google.com/search?q=fake+rider+motorshops+santa+cruz+bohol&sca_esv=54115217ab2de605&sxsrf=APpeQnuZpZZs09Rr_xIr87b3c_R0H9Z0TQ%3A1783584027768&ei=G1VPatzBLquOvr0P0d6C4AQ&biw=1536&bih=678&ved=0ahUKEwicu5ujkMWVAxUrh68BHVGvAEwQ4dUDCBA&uact=5&oq=fake+rider+motorshops+santa+cruz+bohol&gs_lp=Egxnd3Mtd2l6LXNlcnAiJmZha2UgcmlkZXIgbW90b3JzaG9wcyBzYW50YSBjcnV6IGJvaG9sMgcQIRgKGKABSP1HUHdY4kRwBXgAkAEBmAGsA6AB8xyqAQowLjE3LjMuMC4xuAEDyAEA-AEBmAIZoAL6G8ICCBAAGO8FGLADwgIFECEYkgPCAgUQIRifBcICBhAhGBUYCsICBBAhGBXCAgYQIRgNGBWYAwCIBgGQBgSSBwo1LjE3LjIuMC4xoAf4dbIHCjAuMTcuMi4wLjG4B-IbwgcHMC4xNS4xMMgHSoAIAQ&sclient=gws-wiz-serp" target="_blank" rel="noopener noreferrer" class="btn-primary about-map-btn">Find Us on Google ↗</a>
+      </div>
+    </div>
+
+    <div class="why-layout">
+      <div class="why-left">
+        <div class="section-tag">ABOUT US</div>
+        <h2>The Shop <em>Built</em><br>For Riders.</h2>
+        <p>We're not just mechanics — we're motorcycle enthusiasts who understand your machine and your passion.</p>
+        
+      </div>
+      <div class="why-right">
+        <div class="why-card">
+          <div class="why-icon">🔧</div>
+          <div>
+            <h4>Expert Technicians</h4>
+            <p>All our mechanics have years of experience.</p>
+          </div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">⏱️</div>
+          <div>
+            <h4>On-Time Guarantee</h4>
+            <p>Fast, reliable repairs you can count on.</p>
+          </div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🔒</div>
+          <div>
+            <h4>Trusted Quality Parts</h4>
+            <p>Only trusted quality parts for every service.</p>
+          </div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">💬</div>
+          <div>
+            <h4>Job Updates</h4>
+            <p>Get notified by SMS when your bike is ready.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ BOOKING ══ -->
+<section id="book">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">SCHEDULE A VISIT</div>
+      <h2>Book Your <em>Appointment</em></h2>
+      <p>Fill in the form and we'll confirm your slot within the hour.</p>
+    </div>
+
+    <div class="booking-layout">
+      <!-- Steps Sidebar -->
+      <div class="booking-steps">
+        <div class="step active" data-step="1">
+          <div class="step-num">01</div>
+          <div class="step-info"><strong>Your Details</strong><span>Name, contact info</span></div>
+        </div>
+        <div class="step" data-step="2">
+          <div class="step-num">02</div>
+          <div class="step-info"><strong>Your Motorcycle</strong><span>Brand, model, year</span></div>
+        </div>
+        <div class="step" data-step="3">
+          <div class="step-num">03</div>
+          <div class="step-info"><strong>Select Service</strong><span>What you need done</span></div>
+        </div>
+        <div class="step" data-step="4">
+          <div class="step-num">04</div>
+          <div class="step-info"><strong>Pick Schedule</strong><span>Date and time slot</span></div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="booking-form-wrap">
+        <div id="bookingForm">
+
+          <!-- STEP 1: Customer Info -->
+          <div class="form-step active" id="step1">
+            <h3>Personal <em>Information</em></h3>
+            <div class="form-grid">
+              <div class="form-group full">
+                <label>Full Name <span class="req">*</span></label>
+                <input type="text" id="customerName" placeholder="e.g. Juan dela Cruz" />
+                <span class="field-err" id="errName"></span>
+              </div>
+              <div class="form-group full">
+                <label>Phone Number <span class="req">*</span></label>
+                <input type="tel" id="customerPhone" placeholder="09XX-XXX-XXXX" />
+                <span class="field-err" id="errPhone"></span>
+              </div>
+            </div>
+            <button class="btn-primary btn-next" onclick="nextStep(1)">Continue →</button>
+          </div>
+
+          <!-- STEP 2: Motorcycle Info -->
+          <div class="form-step" id="step2">
+            <h3>Your <em>Motorcycle</em></h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Brand <span class="req">*</span></label>
+                <select id="motosBrand">
+                  <option value="">Select Brand</option>
+                  <option>Honda</option><option>Yamaha</option><option>Suzuki</option>
+                  <option>Kawasaki</option><option>Bajaj</option><option>Rusi</option>
+                  <option>Motorstar</option><option>Skygo</option><option>Kymco</option>
+                  <option>SYM</option><option>TVS</option><option>Haojue</option>
+                  <option>Keeway</option><option>Benelli</option><option>Zontes</option>
+                  <option>QJ Motor</option><option>CFMoto</option><option>Aprilia</option>
+                  <option>Ducati</option><option>BMW</option><option>KTM</option>
+                  <option>Triumph</option><option>Harley-Davidson</option><option>Royal Enfield</option>
+                  <option>Vespa</option><option>MV Agusta</option><option>Other</option>
+                </select>
+                <span class="field-err" id="errBrand"></span>
+              </div>
+              <div class="form-group">
+                <label>Model <span class="req">*</span></label>
+                <select id="motosModel" disabled>
+                  <option value="">Select Brand First</option>
+                </select>
+                <input type="text" id="motosModelOther" placeholder="e.g. Custom Build 250" style="display:none" />
+                <span class="field-err" id="errModel"></span>
+              </div>
+              <div class="form-group">
+                <label>Year</label>
+                <input type="text" inputmode="numeric" id="motosYear" placeholder="e.g. 2022" />
+              </div>
+              <div class="form-group">
+                <label>Plate Number</label>
+                <input type="text" id="motosPlate" placeholder="ABC 1234" />
+              </div>
+            </div>
+            <div class="btn-row">
+              <button class="btn-ghost" onclick="prevStep(2)">← Back</button>
+              <button class="btn-primary btn-next" onclick="nextStep(2)">Continue →</button>
+            </div>
+          </div>
+
+          <!-- STEP 3: Service Selection -->
+          <div class="form-step" id="step3">
+            <h3>Choose a <em>Service</em></h3>
+            <div class="service-select-filter">
+              <button class="filter-btn active" data-scat="all">All</button>
+              <button class="filter-btn" data-scat="repair">Repair</button>
+              <button class="filter-btn" data-scat="upgrade">Upgrade</button>
+              <button class="filter-btn" data-scat="accessories">Accessories</button>
+              <button class="filter-btn" data-scat="maintenance">Maintenance</button>
+            </div>
+            <div class="service-select-grid" id="serviceSelectGrid">
+              <!-- Injected by JS -->
+            </div>
+            <span class="field-err" id="errService"></span>
+            <div class="form-group full" style="margin-top:1.5rem">
+              <label>Additional Notes</label>
+              <textarea id="additionalNotes" rows="3" placeholder="Describe any specific issues or requests…"></textarea>
+            </div>
+            <div class="btn-row">
+              <button class="btn-ghost" onclick="prevStep(3)">← Back</button>
+              <button class="btn-primary btn-next" onclick="nextStep(3)">Continue →</button>
+            </div>
+          </div>
+
+          <!-- STEP 4: Date & Time -->
+          <div class="form-step" id="step4">
+            <h3>Pick a <em>Schedule</em></h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Preferred Date <span class="req">*</span></label>
+                <input type="date" id="apptDate" />
+                <span class="field-err" id="errDate"></span>
+              </div>
+              <div class="form-group">
+                <label>Time Slot <span class="req">*</span></label>
+                <select id="apptTime">
+                  <option value="">Select a time</option>
+                  <option value="08:00">8:00 AM</option>
+                  <option value="09:00">9:00 AM</option>
+                  <option value="10:00">10:00 AM</option>
+                  <option value="11:00">11:00 AM</option>
+                  <option value="13:00">1:00 PM</option>
+                  <option value="14:00">2:00 PM</option>
+                  <option value="15:00">3:00 PM</option>
+                  <option value="16:00">4:00 PM</option>
+                </select>
+                <span class="field-err" id="errTime"></span>
+              </div>
+            </div>
+
+            <!-- Mechanic Picker (shown after date is picked) -->
+            <div id="mechanicPickerSection" style="display:none;margin-top:1.5rem">
+              <label style="font-weight:600;margin-bottom:0.75rem;display:block">Choose Your Mechanic <span style="font-size:0.8rem;color:var(--text-muted);font-weight:400">(optional)</span></label>
+              <div id="mechanicPickerGrid" class="mechanic-picker-grid">
+                <!-- Injected by JS -->
+              </div>
+              <span class="field-err" id="errMechanic"></span>
+            </div>
+
+            <!-- Booking Summary -->
+            <div class="booking-summary" id="bookingSummary"></div>
+
+            <div class="btn-row">
+              <button class="btn-ghost" onclick="prevStep(4)">← Back</button>
+              <button class="btn-primary" id="submitBtn" onclick="submitBooking()">
+                <span id="submitText">Confirm Booking</span>
+                <span id="submitSpinner" class="spinner hidden"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- SUCCESS -->
+          <div class="form-step" id="stepSuccess">
+            <div class="success-wrap">
+              <div class="success-icon">✅</div>
+              <h3>Booking <em>Confirmed!</em></h3>
+              <p>Your appointment has been scheduled. Save your reference code below and bring it when you visit.</p>
+              <div class="success-ref" id="successRef"></div>
+              <p class="success-note">Bring this reference code when you visit. See you at the shop! 🏍️</p>
+              <div class="btn-row" style="justify-content:center;gap:1rem;flex-wrap:wrap">
+                <button class="btn-ghost" onclick="newBooking()">Book Another</button>
+                <a href="#lookup" class="btn-primary">Track My Appointment</a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ LOOKUP ══ -->
+<section id="lookup">
+  <div class="container">
+    <div class="lookup-box" id="lookupBox">
+      <div class="lookup-form-col">
+        <div class="section-header lookup-header">
+          <div class="section-tag">TRACK YOUR VISIT</div>
+          <h2>Check Your <em>Booking</em></h2>
+          <p>Enter your booking reference to see the status of your appointment.</p>
+        </div>
+        <div class="lookup-form">
+          <div class="form-group">
+            <label>Booking Reference</label>
+            <input type="text" id="lookupInput" placeholder="e.g. RMP-ABCD1234" />
+          </div>
+          <button class="btn-primary" onclick="lookupBooking()">
+            <span id="lookupText">Search</span>
+            <span id="lookupSpinner" class="spinner hidden"></span>
+          </button>
+        </div>
+      </div>
+      <div class="lookup-result-col" id="lookupResultCol">
+        <div id="lookupResult"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════ FOOTER ══ -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <span class="logo-icon"></span>
+          <span class="logo-text">TATO<em>MOTORPARTS</em></span>
+        </div>
+        <p>Bohol's most trusted motorcycle service center. Ride hard, ride maintained.</p>
+        
+      </div>
+      <div class="footer-links">
+        <h5>Services</h5>
+        <a href="#services">Repair & Fixes</a>
+        <a href="#services">Performance Upgrades</a>
+        <a href="#services">Accessories Install</a>
+        <a href="#services">Maintenance</a>
+      </div>
+      <div class="footer-links">
+        <h5>Quick Links</h5>
+        <a href="#book">Book Appointment</a>
+        <a href="#parts">Shop</a>
+        <a href="#lookup">Track Booking</a>
+        <a href="#about">About Us</a>
+      </div>
+      <div class="footer-contact">
+        <h5>Visit Us</h5>
+        <p><strong>Fake Rider Motoparts and Accessories</strong></p>
+        <p>📍 Near Tagbilaran-Baclayon Border, Purok Bangkal, Sta. Cruz, Baclayon, Tagbilaran City, 6302 Bohol</p>
+        <p>📞 (+639)926067723-MOTORPH</p>
+        <p>📧 fakerider@ridermotorparts.ph</p>
+        <p>🕐 Mon–Sat: 8AM – 6PM | Sun: 9AM – 3PM</p>
+        <p><a href="https://www.google.com/search?q=fake+rider+motorshops+santa+cruz+bohol&sca_esv=54115217ab2de605&sxsrf=APpeQnuZpZZs09Rr_xIr87b3c_R0H9Z0TQ%3A1783584027768&ei=G1VPatzBLquOvr0P0d6C4AQ&biw=1536&bih=678&ved=0ahUKEwicu5ujkMWVAxUrh68BHVGvAEwQ4dUDCBA&uact=5&oq=fake+rider+motorshops+santa+cruz+bohol&gs_lp=Egxnd3Mtd2l6LXNlcnAiJmZha2UgcmlkZXIgbW90b3JzaG9wcyBzYW50YSBjcnV6IGJvaG9sMgcQIRgKGKABSP1HUHdY4kRwBXgAkAEBmAGsA6AB8xyqAQowLjE3LjMuMC4xuAEDyAEA-AEBmAIZoAL6G8ICCBAAGO8FGLADwgIFECEYkgPCAgUQIRifBcICBhAhGBUYCsICBBAhGBXCAgYQIRgNGBWYAwCIBgGQBgSSBwo1LjE3LjIuMC4xoAf4dbIHCjAuMTcuMi4wLjG4B-IbwgcHMC4xNS4xMMgHSoAIAQ&sclient=gws-wiz-serp" target="_blank" rel="noopener noreferrer">Find us on Google ↗</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Fake Rider Motoparts and Accessories. All rights reserved.</p>
+      <p>Built for riders, by riders. 🏍️</p>
+      
+    </div>
+  </div>
+</footer> 
+
+<!-- TOAST NOTIFICATION -->
+<div id="toast" class="toast hidden"></div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/env.js"></script>
+<script src="js/config.js"></script>
+<!-- Split from the former single js/app.js — init.js must load LAST since it
+     kicks off the initial data loads and needs every other file's functions
+     already defined. -->
+<script src="js/site/core.js"></script>
+<script src="js/site/availability.js"></script>
+<script src="js/site/mechanics.js"></script>
+<script src="js/site/services.js"></script>
+<script src="js/site/products.js"></script>
+<script src="js/site/motorcycle-data.js"></script>
+<script src="js/site/booking-form.js"></script>
+<script src="js/site/booking-submit.js"></script>
+<script src="js/site/booking-lookup.js"></script>
+<script src="js/site/init.js"></script>
+<script>
+let logoClicks = 0;
+  let logoTimer;
+  document.querySelector('.nav-logo').addEventListener('click', function(e) {
+    logoClicks++;
+    clearTimeout(logoTimer);
+    if (logoClicks >= 3) {
+      logoClicks = 0;
+      window.location.href = 'admin-login.html';
+    }
+    logoTimer = setTimeout(() => { logoClicks = 0; }, 1000);
+  });
+</script>
+
+</body>
+</html>
+
+
+  

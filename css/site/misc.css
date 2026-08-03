@@ -1,0 +1,175 @@
+/* ════════════════════════════════════════════════════════
+   MISC — toast messages, spinner, animations, responsive breakpoints
+   ════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────
+   TOAST
+───────────────────────────────────────── */
+.toast {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 9998;
+  padding: 1rem 1.5rem; border-radius: var(--radius);
+  font-family: var(--font-cond); font-weight: 600;
+  font-size: 0.95rem; letter-spacing: 0.05em;
+  max-width: 360px; box-shadow: var(--shadow);
+  animation: toastIn 0.4s ease;
+  transition: opacity 0.4s ease;
+}
+.toast.success { background: var(--success); color: var(--black); }
+.toast.error { background: var(--error); color: var(--white); }
+.toast.hidden { display: none; }
+@keyframes toastIn {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+/* ─────────────────────────────────────────
+   SPINNER
+───────────────────────────────────────── */
+.spinner {
+  width: 18px; height: 18px; border: 2px solid rgba(0,0,0,0.3);
+  border-top-color: var(--black); border-radius: 50%;
+  animation: spin 0.6s linear infinite; display: inline-block;
+}
+.spinner.hidden { display: none; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ─────────────────────────────────────────
+   ANIMATIONS
+───────────────────────────────────────── */
+@keyframes fadeUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.reveal {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ─────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────── */
+@media (max-width: 1024px) {
+  #hero {
+    grid-template-columns: 1fr;
+    padding: 6rem 1rem 3rem;
+    text-align: center;
+  }
+  .hero-visual { display: none; }
+  .hero-stats { justify-content: center; }
+  .hero-actions { justify-content: center; }
+  .hero-sub { margin: 1.5rem auto 2rem; }
+  .hero-badge { margin-bottom: 1.5rem; }
+  .booking-layout { grid-template-columns: 1fr; }
+  .booking-steps {
+    position: static; display: flex; gap: 0.5rem;
+    overflow-x: auto; padding-bottom: 0.5rem;
+  }
+  .step { min-width: 120px; flex-direction: column; text-align: center; gap: 0.3rem; }
+  .why-layout { grid-template-columns: 1fr; gap: 3rem; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+}
+@media (max-width: 768px) {
+  .nav-links, .nav-cta { display: none; }
+  .nav-burger { display: flex; }
+  section { padding: 4rem 0; }
+  .form-grid { grid-template-columns: 1fr; }
+  .form-group.full { grid-column: 1; }
+  .why-right { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .about-visit { min-height: 300px; }
+  .about-visit-content { padding: 1.6rem; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+  .lookup-form { flex-direction: column; }
+  .lookup-form .btn-primary { width: 100%; justify-content: center; }
+  .booking-form-wrap { padding: 1.5rem; }
+}
+@media (max-width: 480px) {
+  .hero-stats { flex-direction: column; gap: 1rem; }
+  .stat-sep { width: 40px; height: 1px; }
+  .service-select-grid { grid-template-columns: 1fr; }
+}
+
+/* ═══════════════════════════════════════════════════
+   MECHANIC PICKER — Booking Form Step 4
+   ═══════════════════════════════════════════════════ */
+
+.mechanic-picker-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.mechanic-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border: 2px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  background: rgba(255,255,255,0.03);
+  position: relative;
+}
+
+.mechanic-card:hover {
+  border-color: var(--yellow);
+  background: rgba(255,204,0,0.05);
+}
+
+.mechanic-card.selected {
+  border-color: var(--yellow);
+  background: rgba(255,204,0,0.08);
+}
+
+.mechanic-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: #000;
+  font-weight: 700;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mechanic-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.mechanic-info strong {
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.mechanic-info span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.mechanic-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--yellow);
+  color: #000;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.mechanic-check.visible {
+  opacity: 1;
+}
+

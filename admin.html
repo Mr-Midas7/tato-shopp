@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rider Motorparts — Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Split from the former single css/admin.css — order matters (cascade), keep as-is -->
+  <link rel="stylesheet" href="css/admin/base.css" />
+  <link rel="stylesheet" href="css/admin/layout.css" />
+  <link rel="stylesheet" href="css/admin/components.css" />
+  <link rel="stylesheet" href="css/admin/modal.css" />
+  <link rel="stylesheet" href="css/admin/notifications.css" />
+  <link rel="stylesheet" href="css/admin/archive-inventory.css" />
+  <link rel="stylesheet" href="css/admin/reports.css" />
+  <link rel="stylesheet" href="css/admin/misc.css" />
+  <link rel="stylesheet" href="css/admin/schedule.css" />
+  <link rel="stylesheet" href="css/admin/mechanics.css" />
+  <link rel="stylesheet" href="css/admin/customers.css" />
+  <link rel="stylesheet" href="css/admin/pricing.css" />
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <span class="logo"><img src="fakr.jpg" alt="RIDER MOTORPARTS" /></span>
+      <span class="sidebar-logo-text">RIDER<em>MOTO</em></span>
+    </div>
+    <div class="sidebar-tag">ADMIN PANEL</div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item active" data-page="dashboard">
+      <span class="nav-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      </span>
+      <span class="nav-label">Dashboard</span>
+    </a>
+    <a href="#" class="nav-item" data-page="appointments">
+      <span class="nav-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      </span>
+      <span class="nav-label">Appointments</span>
+      <span class="nav-badge" id="pendingBadge"></span>
+    </a>
+    <a href="#" class="nav-item" data-page="shop">
+      <span class="nav-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      </span>
+      <span class="nav-label">Shop</span>
+    </a>
+    <a href="#" class="nav-item" data-page="pricing">
+      <span class="nav-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+      </span>
+      <span class="nav-label">Price Management</span>
+    </a>
+    <a href="#" class="nav-item" data-page="customers">
+      <span class="nav-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+      </span>
+      <span class="nav-label">Customers</span>
+    </a>
+    <a href="#" class="nav-item" data-page="schedule">
+      <span class="nav-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      </span>
+      <span class="nav-label">Operation Management</span>
+    </a>
+
+    <a href="#" class="nav-item" data-page="reports">
+      <span class="nav-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+      </span>
+      <span class="nav-label">Reports</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <a href="index.html" class="sidebar-link">← View Site</a>
+    <button class="btn-logout" onclick="doLogout()">🚪 Logout</button>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main-wrap" id="mainWrap">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <button class="sidebar-toggle" onclick="toggleSidebar()" id="sidebarToggle">☰</button>
+    <div class="topbar-title" id="topbarTitle">Dashboard</div>
+    <div class="topbar-right">
+
+      <!-- 🔔 Notification Bell -->
+      <div class="notif-wrap" id="notifWrap">
+        <button class="notif-bell" id="notifBell" onclick="toggleNotifPanel()" title="Notifications">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span class="notif-count hidden" id="notifCount">0</span>
+        </button>
+
+        <!-- Dropdown panel -->
+        <div class="notif-panel hidden" id="notifPanel">
+          <div class="notif-panel-header">
+            <span class="notif-panel-title">Notifications</span>
+            <button class="notif-clear-btn" onclick="clearAllNotifs()" id="notifClearBtn">Clear all</button>
+          </div>
+          <div class="notif-list" id="notifList">
+            <div class="notif-empty" id="notifEmpty">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.3"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <p>No new notifications</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 📦 Archive Inventory -->
+      <div class="archive-wrap" id="archiveWrap">
+        <button class="archive-btn" id="archiveBtn" onclick="toggleArchivePanel()" title="Archive Inventory">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="5" rx="1"/>
+            <path d="M4 8v11a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8"/>
+            <path d="M10 12h4"/>
+          </svg>
+          <span class="archive-count hidden" id="archiveCount">0</span>
+        </button>
+
+        <!-- Dropdown panel -->
+        <div class="archive-panel hidden" id="archivePanel">
+          <div class="archive-panel-header">
+            <span class="archive-panel-title">Archive Inventory</span>
+          </div>
+          <div class="archive-tabs" id="archiveTabs">
+            <button class="archive-tab active" data-atype="appointments" onclick="switchArchiveTab('appointments')">Appointments</button>
+            <button class="archive-tab" data-atype="services" onclick="switchArchiveTab('services')">Services</button>
+            <button class="archive-tab" data-atype="products" onclick="switchArchiveTab('products')">Products</button>
+            <button class="archive-tab" data-atype="mechanics" onclick="switchArchiveTab('mechanics')">Mechanics</button>
+            <button class="archive-tab" data-atype="schedule_blocks" onclick="switchArchiveTab('schedule_blocks')">Blocks</button>
+            <button class="archive-tab" data-atype="mechanic_schedules" onclick="switchArchiveTab('mechanic_schedules')">Duty</button>
+          </div>
+          <div class="archive-list" id="archiveList">
+            <div class="archive-empty" id="archiveEmpty">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.3"><rect x="2" y="3" width="20" height="5" rx="1"/><path d="M4 8v11a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8"/><path d="M10 12h4"/></svg>
+              <p>No archived items</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="admin-info" id="adminInfo">
+        <div class="admin-avatar">A</div>
+        <span class="admin-email" id="adminEmailDisplay">admin</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE CONTENT -->
+  <main class="content" id="pageContent">
+
+    <!-- Shown only if one or more Supabase queries fail on load — see initApp() -->
+    <div class="load-error-banner hidden" id="loadErrorBanner">
+      <div class="load-error-banner-icon">⚠️</div>
+      <div class="load-error-banner-body">
+        <div class="load-error-banner-title">Some data couldn't be loaded from Supabase</div>
+        <ul class="load-error-banner-list" id="loadErrorList"></ul>
+        <div class="load-error-banner-hint">This almost always means <code>supabase/migration.sql</code> hasn't been run against this project yet (missing columns/tables/RLS policies), or the credentials in <code>js/config.js</code> point at the wrong project. Open the browser console for the exact error from Supabase.</div>
+      </div>
+      <button class="load-error-banner-close" onclick="document.getElementById('loadErrorBanner').classList.add('hidden')">✕</button>
+    </div>
+
+    <!-- ══ DASHBOARD PAGE ══ -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-header">
+        <h1>Good morning, <em>Admin</em> 👋</h1>
+        <p>Here's what's happening at Rider Motorparts today.</p>
+      </div>
+
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card">
+          <div class="stat-icon">📅</div>
+          <div class="stat-body">
+            <div class="stat-label">Total Appointments</div>
+            <div class="stat-value" id="statTotal">—</div>
+          </div>
+        </div>
+        <div class="stat-card yellow">
+          <div class="stat-icon">⏳</div>
+          <div class="stat-body">
+            <div class="stat-label">Pending</div>
+            <div class="stat-value" id="statPending">—</div>
+          </div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-icon">✅</div>
+          <div class="stat-body">
+            <div class="stat-label">Completed</div>
+            <div class="stat-value" id="statCompleted">—</div>
+          </div>
+        </div>
+        <div class="stat-card blue">
+          <div class="stat-icon">👥</div>
+          <div class="stat-body">
+            <div class="stat-label">Unique Customers</div>
+            <div class="stat-value" id="statCustomers">—</div>
+          </div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-icon">🔧</div>
+          <div class="stat-body">
+            <div class="stat-label">Active Services</div>
+            <div class="stat-value" id="statServices">—</div>
+          </div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-icon">🛒</div>
+          <div class="stat-body">
+            <div class="stat-label">Products Listed</div>
+            <div class="stat-value" id="statProducts">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service breakdown chart -->
+      <div class="dashboard-grid">
+        <div class="card">
+          <div class="card-header">
+            <h3>Appointments by Service</h3>
+          </div>
+          <div class="chart-wrap" id="serviceChart"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>Status Breakdown</h3></div>
+          <div class="chart-wrap" id="statusChart"></div>
+        </div>
+      </div>
+
+      <!-- Recent appointments -->
+      <div class="card mt">
+        <div class="card-header">
+          <h3>Recent Appointments</h3>
+          <button class="btn-sm" onclick="switchPage('appointments')">View All →</button>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="recentTable">
+            <thead><tr><th>Ref</th><th>Customer</th><th>Motorcycle</th><th>Service</th><th>Date</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="recentBody"><tr><td colspan="6" class="loading-cell">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ APPOINTMENTS PAGE ══ -->
+    <div class="page" id="page-appointments">
+      <div class="page-header">
+        <h1>Appointments <em>Management</em></h1>
+        <p>View, filter and update all customer appointments.</p>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <div class="filter-row">
+            <input type="text" class="search-input" id="apptSearch" placeholder="🔍 Search by name, ref, or motorcycle…" oninput="filterAppts()" />
+            <select class="filter-select" id="apptStatusFilter" onchange="filterAppts()">
+              <option value="">All Statuses</option>
+              <option value="pending">Pending</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="in_progress">In Progress</option>
+              <option value="completed">Completed</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+            <select class="filter-select" id="apptCatFilter" onchange="filterAppts()">
+              <option value="">All Services</option>
+              <option value="repair">Repair</option>
+              <option value="upgrade">Upgrade</option>
+              <option value="accessories">Accessories</option>
+              <option value="maintenance">Maintenance</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Ref</th><th>Customer</th><th>Phone</th><th>Motorcycle</th><th>Service</th><th>Date & Time</th><th>Mechanic</th><th>Status</th><th>Actions</th></tr></thead>
+            <tbody id="apptBody"><tr><td colspan="9" class="loading-cell">Loading…</td></tr></tbody>
+          </table>
+        </div>
+        <div class="table-footer" id="apptFooter"></div>
+      </div>
+    </div>
+
+    <!-- ══ SHOP PAGE (Services + Parts & Accessories) ══ -->
+    <div class="page" id="page-shop">
+      <div class="page-header">
+        <h1>Shop <em>Management</em></h1>
+        <p>Manage the services and the parts &amp; accessories catalog shown on the website.</p>
+      </div>
+
+      <div class="shop-tabs">
+        <button class="shop-tab active" data-shoptab="services">🔧 Services</button>
+        <button class="shop-tab" data-shoptab="products">🛒 Parts &amp; Accessories</button>
+      </div>
+
+      <div class="shop-panel" data-shoppanel="services">
+        <div class="card">
+          <div class="card-header">
+            <h3>All Services</h3>
+            <button class="btn-primary-sm" onclick="openServiceModal()">+ Add Service</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Icon</th><th>Name</th><th>Category</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="servicesBody"><tr><td colspan="5" class="loading-cell">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="shop-panel" data-shoppanel="products" hidden>
+        <div class="card">
+          <div class="card-header">
+            <h3>All Products</h3>
+            <button class="btn-primary-sm" onclick="openProductModal()">+ Add Product</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Featured</th><th>Actions</th></tr></thead>
+              <tbody id="productsBody"><tr><td colspan="6" class="loading-cell">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PRICE MANAGEMENT PAGE ══ -->
+    <div class="page" id="page-pricing">
+      <div class="page-header">
+        <h1>PRICE <em>MANAGEMENT</em></h1>
+        <p>The only place prices get changed — Shop Management only sets the starting price when something new is added. Every change here is logged and viewable under Recent Price Changes.</p>
+      </div>
+
+      <div class="pricing-tabs">
+        <button class="pricing-tab active" data-pricingtab="all">💲 All Prices</button>
+        <button class="pricing-tab" data-pricingtab="history">🕘 Recent Price Changes</button>
+      </div>
+
+      <div class="pricing-panel" data-pricingpanel="all">
+        <div class="card">
+          <div class="card-header">
+            <h3>💲 All Prices</h3>
+            <div style="display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap">
+              <select class="filter-select" id="pricingTypeFilter" onchange="filterPricing()">
+                <option value="all">All Types</option>
+                <option value="service">Services</option>
+                <option value="product">Products</option>
+              </select>
+              <input type="text" class="search-input" id="pricingSearch" placeholder="🔍 Search…" oninput="filterPricing()" style="max-width:200px" />
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Item</th><th>Type</th><th>Category</th><th>Current Price</th><th>Action</th></tr></thead>
+              <tbody id="pricingBody"><tr><td colspan="5" class="loading-cell">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="pricing-panel" data-pricingpanel="history" hidden>
+        <div class="card">
+          <div class="card-header"><h3>🕘 Recent Price Changes</h3></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Item</th><th>Type</th><th>Change</th><th>Note</th><th>When</th></tr></thead>
+              <tbody id="priceHistoryBody"><tr><td colspan="5" class="loading-cell">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ CUSTOMERS PAGE ══ -->
+    <div class="page" id="page-customers">
+      <div class="page-header">
+        <h1>Customers <em>List</em></h1>
+        <p>All unique customers who have booked appointments.</p>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <input type="text" class="search-input" id="custSearch" placeholder="🔍 Search by name or phone…" oninput="filterCustomers()" />
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead><tr><th>Customer</th><th>Phone</th><th>Motorcycle</th><th>Total Bookings</th><th>Last Booking</th></tr></thead>
+            <tbody id="customersBody"><tr><td colspan="5" class="loading-cell">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ CUSTOMER BOOKINGS DRAWER ══ -->
+    <div class="cust-drawer-overlay" id="custDrawerOverlay" onclick="closeCustDrawer()"></div>
+    <div class="cust-drawer" id="custDrawer">
+      <div class="cust-drawer-header">
+        <div class="cust-drawer-avatar" id="custDrawerAvatar"></div>
+        <div class="cust-drawer-info">
+          <div class="cust-drawer-name" id="custDrawerName"></div>
+          <div class="cust-drawer-meta" id="custDrawerMeta"></div>
+        </div>
+        <button class="cust-drawer-close" onclick="closeCustDrawer()">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="cust-drawer-stats" id="custDrawerStats"></div>
+      <div class="cust-drawer-body">
+        <div class="cust-drawer-section-title">Booking History</div>
+        <div id="custDrawerBookings"></div>
+      </div>
+    </div>
+
+    <!-- ══ SCHEDULE BLOCKS PAGE ══ -->
+    <div class="page" id="page-schedule">
+      <div class="page-header">
+        <h1>OPERATION <em>MANAGEMENT</em></h1>
+        <p>Manage blocked dates/times and your pit crew roster in one place.</p>
+      </div>
+
+      <div class="ops-tabs">
+        <button class="ops-tab active" data-opstab="blocks">🚫 Schedule Blocks</button>
+        <button class="ops-tab" data-opstab="mechanics">🔧 Pit Crew Roster</button>
+      </div>
+
+      <!-- ── SCHEDULE BLOCKS TAB ── -->
+      <div class="ops-panel" data-opspanel="blocks">
+        <!-- Two-column layout -->
+        <div class="schedule-layout">
+
+          <!-- LEFT: Calendar + block form -->
+          <div class="schedule-left">
+            <div class="card">
+              <div class="card-header"><h3>📅 Block a Day or Time Slot</h3></div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label>Select Date *</label>
+                  <input type="date" id="blockDate" />
+                </div>
+                <div class="form-group">
+                  <label>Block Type *</label>
+                  <div class="block-type-toggle">
+                    <button class="block-type-btn active" id="btnBlockDay" onclick="setBlockType('day')">🚫 Full Day</button>
+                    <button class="block-type-btn" id="btnBlockTime" onclick="setBlockType('time')">⏰ Specific Time</button>
+                  </div>
+                </div>
+                <div class="form-group" id="timeSlotGroup" style="display:none">
+                  <label>Time Slot *</label>
+                  <div class="time-slots-grid" id="adminTimeSlots">
+                    <button class="time-slot-btn" data-time="08:00">8:00 AM</button>
+                    <button class="time-slot-btn" data-time="09:00">9:00 AM</button>
+                    <button class="time-slot-btn" data-time="10:00">10:00 AM</button>
+                    <button class="time-slot-btn" data-time="11:00">11:00 AM</button>
+                    <button class="time-slot-btn" data-time="13:00">1:00 PM</button>
+                    <button class="time-slot-btn" data-time="14:00">2:00 PM</button>
+                    <button class="time-slot-btn" data-time="15:00">3:00 PM</button>
+                    <button class="time-slot-btn" data-time="16:00">4:00 PM</button>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Reason (optional)</label>
+                  <input type="text" id="blockReason" placeholder="e.g. Holiday, Staff Training, Fully Booked…" />
+                </div>
+                <button class="btn-primary-sm full-width" onclick="addBlock()">🚫 Add Block</button>
+              </div>
+            </div>
+
+            <!-- Mini calendar preview -->
+            <div class="card mt">
+              <div class="card-header">
+                <h3>📆 Month Overview</h3>
+                <div style="display:flex;gap:0.5rem;align-items:center">
+                  <button class="btn-sm" onclick="prevCalMonth()">‹</button>
+                  <span id="calMonthLabel" style="font-size:0.9rem;font-weight:600;min-width:110px;text-align:center"></span>
+                  <button class="btn-sm" onclick="nextCalMonth()">›</button>
+                </div>
+              </div>
+              <div class="cal-grid-wrap">
+                <div class="cal-day-headers">
+                  <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                </div>
+                <div class="cal-grid" id="calGrid"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT: Active blocks table -->
+          <div class="schedule-right">
+            <div class="card">
+              <div class="card-header">
+                <h3>🗂 Active Blocks</h3>
+                <input type="text" class="search-input" id="blockSearch" placeholder="🔍 Search…" oninput="filterBlocks()" style="max-width:200px" />
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Type</th>
+                      <th>Time</th>
+                      <th>Reason</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="blocksBody">
+                    <tr><td colspan="5" class="loading-cell">Loading…</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="table-footer" id="blocksFooter"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PIT CREW ROSTER TAB ── -->
+      <div class="ops-panel" data-opspanel="mechanics" hidden>
+        <div class="schedule-layout">
+
+          <!-- LEFT: Add mechanic + assign to date -->
+          <div class="schedule-left">
+
+            <!-- Add New Mechanic -->
+            <div class="card" id="mechanic-add">
+              <div class="card-header"><h3>➕ Add Mechanic</h3></div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label>Full Name <span style="color:var(--red)">*</span></label>
+                  <input type="text" id="mechName" placeholder="e.g. Juan dela Cruz" />
+                </div>
+                <div class="form-group">
+                  <label>Specialty</label>
+                  <input type="text" id="mechSpecialty" placeholder="e.g. Engine & Drivetrain, Electrical…" />
+                </div>
+                <button class="btn-primary-sm full-width" onclick="addMechanic()">➕ Add to Roster</button>
+              </div>
+            </div>
+
+            <!-- Assign to Date -->
+            <div class="card mt" id="mechanic-duty">
+              <div class="card-header"><h3>📅 Assign On-Duty Date</h3></div>
+              <div class="card-body">
+                <div class="form-group">
+                  <label>Date <span style="color:var(--red)">*</span></label>
+                  <input type="date" id="dutyDate" />
+                </div>
+                <div class="form-group">
+                  <label>Mechanic <span style="color:var(--red)">*</span></label>
+                  <select id="dutyMechanic">
+                    <option value="">Select mechanic…</option>
+                  </select>
+                </div>
+                <button class="btn-primary-sm full-width" onclick="assignDuty()">📌 Assign Duty</button>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- RIGHT: Roster table + upcoming schedule -->
+          <div class="schedule-right">
+
+            <!-- Mechanic roster -->
+            <div class="card">
+              <div class="card-header">
+                <h3>👨‍🔧 Mechanic Roster</h3>
+                <input type="text" class="search-input" id="mechSearch" placeholder="🔍 Search…" oninput="filterMechanics()" style="max-width:200px" />
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Mechanic</th>
+                      <th>Specialty</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="mechanicsBody">
+                    <tr><td colspan="4" class="loading-cell">Loading…</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="table-footer" id="mechanicsFooter"></div>
+            </div>
+
+            <!-- Upcoming duty schedule -->
+            <div class="card mt">
+              <div class="card-header">
+                <h3>📆 Upcoming Duty Schedule</h3>
+                <input type="date" id="dutyFilterDate" oninput="filterDutySchedule()" style="max-width:160px;padding:0.35rem 0.5rem;border:1px solid var(--border);border-radius:6px;background:var(--surface);color:var(--text);font-size:0.85rem" />
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Mechanic</th>
+                      <th>Specialty</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dutyBody">
+                    <tr><td colspan="4" class="loading-cell">Loading…</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="table-footer" id="dutyFooter"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ REPORTS PAGE ══ -->
+    <div class="page" id="page-reports">
+      <div class="page-header">
+        <h1>Reports & <em>Analytics</em></h1>
+        <p>Business insights, trends, and performance metrics for Rider Motorparts.</p>
+      </div>
+
+      <!-- Period Filter -->
+      <div class="reports-filter-bar">
+        <div class="reports-filter-label">📅 Period:</div>
+        <div class="reports-period-btns" id="reportsPeriodBtns">
+          <button class="period-btn active" data-period="7">Last 7 Days</button>
+          <button class="period-btn" data-period="30">Last 30 Days</button>
+          <button class="period-btn" data-period="90">Last 90 Days</button>
+          <button class="period-btn" data-period="365">This Year</button>
+          <button class="period-btn" data-period="0">All Time</button>
+          <button class="period-btn period-btn-custom" data-period="custom" id="btnCustomPeriod">📆 Custom</button>
+        </div>
+        <div class="custom-date-range" id="customDateRange">
+          <div class="date-range-group">
+            <label class="date-range-label">From</label>
+            <input type="date" id="reportDateFrom" class="date-range-input" onchange="applyCustomRange()" />
+          </div>
+          <div class="date-range-sep">→</div>
+          <div class="date-range-group">
+            <label class="date-range-label">To</label>
+            <input type="date" id="reportDateTo" class="date-range-input" onchange="applyCustomRange()" />
+          </div>
+          <span class="custom-range-result" id="customRangeResult"></span>
+        </div>
+        <div class="export-wrap" id="exportWrap" style="margin-left:auto">
+          <button class="btn-sm" onclick="toggleExportMenu()">⬇ Export ▾</button>
+          <div class="export-menu hidden" id="exportMenu">
+            <button onclick="exportReportsCSV()">📄 CSV</button>
+            <button onclick="exportReportsPDF()">📕 PDF</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Row -->
+      <div class="reports-kpi-grid" id="reportsKpiGrid">
+        <div class="kpi-card yellow">
+          <div class="kpi-icon">📅</div>
+          <div class="kpi-body">
+            <div class="kpi-label">Total Appointments</div>
+            <div class="kpi-value" id="rKpiTotal">—</div>
+            <div class="kpi-sub" id="rKpiTotalSub"></div>
+          </div>
+        </div>
+        <div class="kpi-card green">
+          <div class="kpi-icon">✅</div>
+          <div class="kpi-body">
+            <div class="kpi-label">Completed Jobs</div>
+            <div class="kpi-value" id="rKpiCompleted">—</div>
+            <div class="kpi-sub" id="rKpiCompletedSub"></div>
+          </div>
+        </div>
+        <div class="kpi-card blue">
+          <div class="kpi-icon">👥</div>
+          <div class="kpi-body">
+            <div class="kpi-label">Unique Customers</div>
+            <div class="kpi-value" id="rKpiCustomers">—</div>
+            <div class="kpi-sub" id="rKpiCustomersSub"></div>
+          </div>
+        </div>
+        <div class="kpi-card orange">
+          <div class="kpi-icon">📦</div>
+          <div class="kpi-body">
+            <div class="kpi-label">Products Listed</div>
+            <div class="kpi-value" id="rKpiProducts">—</div>
+            <div class="kpi-sub" id="rKpiProductsSub"></div>
+          </div>
+        </div>
+        <div class="kpi-card purple">
+          <div class="kpi-icon">⚡</div>
+          <div class="kpi-body">
+            <div class="kpi-label">Completion Rate</div>
+            <div class="kpi-value" id="rKpiRate">—</div>
+            <div class="kpi-sub" id="rKpiRateSub"></div>
+          </div>
+        </div>
+        <div class="kpi-card red">
+          <div class="kpi-icon">❌</div>
+          <div class="kpi-body">
+            <div class="kpi-label">Cancellations</div>
+            <div class="kpi-value" id="rKpiCancelled">—</div>
+            <div class="kpi-sub" id="rKpiCancelledSub"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 1: Appointments over time + Busiest Days -->
+      <div class="reports-row-2">
+        <div class="card reports-card-wide">
+          <div class="card-header">
+            <h3>📅 Appointments Over Time</h3>
+            <span class="chart-legend-note" id="apptTimelineLabel"></span>
+          </div>
+          <div class="reports-timeline" id="reportsTimeline"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>🔥 Busiest Days of the Week</h3></div>
+          <div class="reports-dow-chart" id="reportsDOW"></div>
+        </div>
+      </div>
+
+      <!-- Row 2: Busiest Time Slots + Service category breakdown -->
+      <div class="reports-row-2">
+        <div class="card">
+          <div class="card-header"><h3>⏰ Busiest Time Slots</h3></div>
+          <div class="reports-time-heatmap" id="reportsTimeHeat"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>🔧 Jobs by Service Category</h3></div>
+          <div class="reports-cat-chart" id="reportsCatChart"></div>
+        </div>
+      </div>
+
+      <!-- Row 3: Completed Jobs table + Top Services -->
+      <div class="reports-row-2">
+        <div class="card reports-card-wide">
+          <div class="card-header">
+            <h3>✅ Completed Jobs</h3>
+            <span class="kpi-sub" id="completedJobsCount"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Ref</th><th>Customer</th><th>Motorcycle</th><th>Service</th><th>Date</th><th>Category</th></tr></thead>
+              <tbody id="completedJobsBody"><tr><td colspan="6" class="loading-cell">Loading…</td></tr></tbody>
+            </table>
+          </div>
+          <div class="table-footer" id="completedJobsFooter"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>🏆 Top Services</h3></div>
+          <div class="reports-top-services" id="reportsTopServices"></div>
+        </div>
+      </div>
+
+      <!-- Row 4: Products & Accessories -->
+      <div class="reports-row-2">
+        <div class="card reports-card-wide">
+          <div class="card-header">
+            <h3>🛒 Products & Accessories Listed</h3>
+            <span class="kpi-sub" id="productsListedCount"></span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Featured</th><th>Status</th></tr></thead>
+              <tbody id="reportsProductsBody"><tr><td colspan="6" class="loading-cell">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>📊 Products by Category</h3></div>
+          <div class="reports-prod-chart" id="reportsProdChart"></div>
+        </div>
+      </div>
+
+      <!-- Row 5: New Products timeline + Stock Overview -->
+      <div class="reports-row-2">
+        <div class="card">
+          <div class="card-header"><h3>🆕 Recently Added Products</h3></div>
+          <div class="reports-new-products" id="reportsNewProducts"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3>📦 Stock Overview</h3></div>
+          <div class="reports-stock-chart" id="reportsStockChart"></div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+</div>
+
+<!-- ══ MODAL OVERLAY ══ -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle">Modal</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer" id="modalFooter"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="adminToast" class="admin-toast hidden"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="js/env.js"></script>
+<script src="js/config.js"></script>
+<!-- Split from the former single js/admin.js — core.js must load first (shared
+     state/utils), the rest can load in any order since they only call each
+     other lazily (inside functions/event handlers), never at parse time. -->
+<script src="js/admin/notifications.js"></script>
+<script src="js/admin/archive-inventory.js"></script>
+<script src="js/admin/dashboard.js"></script>
+<script src="js/admin/appointments.js"></script>
+<script src="js/admin/shop.js"></script>
+<script src="js/admin/pricing.js"></script>
+<script src="js/admin/customers.js"></script>
+<script src="js/admin/testimonials.js"></script>
+<script src="js/admin/schedule.js"></script>
+<script src="js/admin/reports.js"></script>
+<script src="js/admin/feedback.js"></script>
+<script src="js/admin/mechanics.js"></script>
+<!-- core.js loads LAST: its auth-guard IIFE calls initApp() as soon as the
+     login check resolves, and initApp() calls loadAppointments(), loadServices(),
+     loadProducts(), loadBlocks(), loadMechanics(), loadDutySchedules(),
+     buildDashboard(), initCalendar(), initNotifications(), refreshArchiveCount()
+     — every one of those must already be defined by the time core.js runs.
+     (If core.js loads first, initApp() can throw "X is not defined" before
+     it ever reaches Promise.all, and since it's called without await/catch
+     in the auth guard, that failure is silent — the whole admin panel shows
+     no data with no visible error.) -->
+<script src="js/admin/core.js"></script>
+
+
+</body>
+</html>

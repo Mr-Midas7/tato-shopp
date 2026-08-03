@@ -1,0 +1,27 @@
+/* ════════════════════════════════════════════════════════
+   MECHANICS — Pit Crew Roster archive button variant
+   ════════════════════════════════════════════════════════ */
+
+/* ── Mechanics page additions ── */
+.btn-danger-sm {
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid #e55;
+  background: transparent;
+  color: #e55;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.btn-danger-sm:hover { background: #e55; color: #fff; }
+.btn-archive-sm {
+  padding: 0.3rem 0.65rem;
+  border-radius: 6px;
+  border: 1px solid var(--warning);
+  background: transparent;
+  color: var(--warning);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.btn-archive-sm:hover { background: var(--warning); color: var(--black); }

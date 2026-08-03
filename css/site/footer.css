@@ -1,0 +1,36 @@
+/* ════════════════════════════════════════════════════════
+   FOOTER
+   ════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────── */
+#footer {
+  background: var(--dark2); border-top: 1px solid var(--steel);
+  padding: 4rem 0 2rem;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 3rem; margin-bottom: 3rem;
+}
+.footer-brand p { font-size: 0.9rem; color: var(--text-muted); margin: 1rem 0; }
+.footer-socials { display: flex; gap: 1rem; font-size: 1.3rem; }
+.footer-links h5, .footer-contact h5 {
+  font-family: var(--font-cond); font-weight: 700;
+  font-size: 0.85rem; letter-spacing: 0.15em;
+  text-transform: uppercase; color: var(--yellow);
+  margin-bottom: 1rem;
+}
+.footer-links { display: flex; flex-direction: column; gap: 0.5rem; }
+.footer-links a { font-size: 0.9rem; color: var(--text-muted); transition: var(--transition); }
+.footer-links a:hover { color: var(--yellow); padding-left: 4px; }
+.footer-contact p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+.footer-contact a { color: var(--yellow); transition: var(--transition); }
+.footer-contact a:hover { color: var(--yellow-bright); }
+.footer-bottom {
+  border-top: 1px solid var(--steel);
+  padding-top: 2rem;
+  display: flex; justify-content: space-between;
+  font-size: 0.85rem; color: var(--text-dim);
+}
+

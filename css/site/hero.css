@@ -1,0 +1,150 @@
+/* ════════════════════════════════════════════════════════
+   HERO + MARQUEE — landing banner and scrolling brand strip
+   ════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────
+   HERO
+───────────────────────────────────────── */
+#hero {
+  min-height: 100vh;
+  display: grid; grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 8rem 1rem 4rem;
+  max-width: 1280px; margin: 0 auto;
+  position: relative; gap: 4rem;
+}
+.hero-bg {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+}
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(var(--steel2) 1px, transparent 1px),
+    linear-gradient(90deg, var(--steel2) 1px, transparent 1px);
+  background-size: 60px 60px;
+  opacity: 0.15;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+}
+.hero-glow {
+  position: absolute; top: 20%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(255,208,0,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--yellow-dim); border: 1px solid rgba(255,208,0,0.3);
+  color: var(--yellow); font-family: var(--font-cond);
+  font-size: 0.85rem; font-weight: 600; letter-spacing: 0.1em;
+  padding: 0.4rem 1rem; border-radius: 100px;
+  margin-bottom: 1.5rem;
+  animation: fadeUp 0.8s ease 0.2s both;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 7vw, 6.5rem);
+  line-height: 0.95;
+  letter-spacing: 0.02em;
+  animation: fadeUp 0.8s ease 0.4s both;
+}
+.hero-title em {
+  color: var(--yellow); font-style: normal;
+  -webkit-text-stroke: 2px var(--yellow);
+}
+.hero-title .line-1 { display: block; color: var(--text); }
+.hero-title .line-2 { display: block; }
+.hero-sub {
+  font-size: 1.05rem; color: var(--text-muted);
+  max-width: 480px; margin: 1.5rem 0 2rem;
+  animation: fadeUp 0.8s ease 0.6s both;
+}
+.hero-actions {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  animation: fadeUp 0.8s ease 0.8s both;
+}
+.hero-stats {
+  display: flex; align-items: center; gap: 2rem;
+  margin-top: 3rem;
+  animation: fadeUp 0.8s ease 1s both;
+}
+.stat strong {
+  display: block; font-family: var(--font-display);
+  font-size: 2rem; color: var(--yellow); line-height: 1;
+}
+.stat span { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em; }
+.stat-sep { width: 1px; height: 40px; background: var(--steel2); }
+.hero-visual {
+  display: flex; align-items: center; justify-content: center;
+  animation: fadeUp 0.8s ease 0.5s both;
+}
+.hero-bike-wrap { position: relative; width: 300px; height: 300px; }
+.hero-bike {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 340px; height: 340px; max-width: none;
+  object-fit: contain;
+  animation: bikeBob 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 30px rgba(255,208,0,0.4));
+}
+@keyframes bikeBob {
+  0%, 100% { transform: translate(-50%, -50%) rotate(-5deg); }
+  50% { transform: translate(-50%, -55%) rotate(5deg); }
+}
+.hero-ring {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(255,208,0,0.2);
+  animation: ringPulse 3s ease-in-out infinite;
+}
+.r1 { width: 180px; height: 180px; animation-delay: 0s; }
+.r2 { width: 260px; height: 260px; animation-delay: 0.5s; }
+.r3 { width: 340px; height: 340px; animation-delay: 1s; border-color: rgba(255,208,0,0.08); }
+@keyframes ringPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+  50% { transform: translate(-50%, -50%) scale(1.05); opacity: 1; }
+}
+.hero-scroll-hint {
+  position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--text-dim);
+}
+.scroll-line {
+  width: 1px; height: 40px; background: linear-gradient(to bottom, var(--yellow), transparent);
+  animation: scrollLine 2s ease infinite;
+}
+@keyframes scrollLine {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  51% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* ─────────────────────────────────────────
+   MARQUEE
+───────────────────────────────────────── */
+.marquee-strip {
+  background: var(--yellow);
+  padding: 0.9rem 0;
+  overflow: hidden;
+  border-top: 3px solid var(--yellow-dark);
+  border-bottom: 3px solid var(--yellow-dark);
+}
+.marquee-track {
+  display: flex; gap: 3rem;
+  white-space: nowrap;
+  animation: marquee 30s linear infinite;
+}
+.marquee-track span {
+  font-family: var(--font-cond);
+  font-weight: 700; font-size: 0.9rem;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--black);
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+

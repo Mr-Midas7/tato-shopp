@@ -1,0 +1,42 @@
+/* ════════════════════════════════════════════════════════
+   PRICE MANAGEMENT — unified price table, edit-price modal,
+   audit history, and the "locked" price display shown in the
+   Shop Management edit modal (price can't be changed there)
+   ════════════════════════════════════════════════════════ */
+
+/* ── Locked price display (Shop Management → Edit) ── */
+.price-locked {
+  display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
+  background: var(--dark4); border: 1.5px dashed var(--steel2);
+  border-radius: 8px; padding: 0.6rem 0.8rem;
+}
+.price-locked-value {
+  font-family: var(--font-cond); font-weight: 800; font-size: 1.05rem; color: var(--yellow);
+}
+.price-locked-link {
+  background: none; border: none; color: var(--text-muted);
+  font-family: var(--font-cond); font-weight: 700; font-size: 0.72rem;
+  letter-spacing: 0.03em; text-transform: uppercase; cursor: pointer;
+  white-space: nowrap; transition: var(--transition);
+}
+.price-locked-link:hover { color: var(--yellow); }
+
+/* ── Edit Price modal ── */
+.price-edit-current {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--dark4); border: 1px solid var(--steel2); border-radius: 8px;
+  padding: 0.8rem 1rem; margin-bottom: 1rem;
+}
+.price-edit-current-label {
+  font-family: var(--font-cond); font-size: 0.75rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--text-muted);
+}
+.price-edit-current-value {
+  font-family: var(--font-display); font-size: 1.4rem; color: var(--yellow);
+}
+
+/* ── Price history table ── */
+.price-change-cell { white-space: nowrap; font-family: var(--font-cond); font-weight: 700; font-size: 0.9rem; }
+.price-change-old { color: var(--text-muted); text-decoration: line-through; }
+.price-change-arrow { color: var(--text-muted); margin: 0 0.35rem; }
+.price-change-new { color: var(--success); }

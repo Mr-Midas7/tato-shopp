@@ -1,0 +1,123 @@
+/* ════════════════════════════════════════════════════════
+   LOOKUP — booking status lookup by reference + cancel booking button
+   ════════════════════════════════════════════════════════ */
+
+/* ─────────────────────────────────────────
+   LOOKUP
+───────────────────────────────────────── */
+.lookup-box {
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start;
+  gap: 2.5rem; max-width: 1320px; margin: 0 auto;
+}
+
+/* Left column — heading + search form, moving as one unit. 600px gives
+   the heading enough room to sit on one line at full size (matching how
+   big/spacious it looked before this section had a second column), while
+   still leaving the result column real space to slide in beside it. */
+.lookup-form-col {
+  flex: 0 0 600px; max-width: 100%;
+}
+.lookup-header {
+  text-align: left; margin-bottom: 2rem;
+}
+.lookup-header p {
+  margin: 0.8rem 0 0; max-width: none;
+}
+.lookup-form {
+  display: flex; gap: 1rem; align-items: flex-end;
+}
+.lookup-form .form-group { flex: 1; }
+
+/* Right column — collapsed to nothing until a search has been made, then
+   grows in width so it sits beside the form ("...side by side"). */
+.lookup-result-col {
+  flex: 0 0 0px; max-width: 100%; overflow: hidden;
+  opacity: 0;
+  transition: flex-basis 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease 0.1s;
+}
+.lookup-box.has-result .lookup-result-col {
+  flex: 1 1 420px;
+  opacity: 1;
+}
+
+.lookup-result-card {
+  background: var(--dark2); border: 1px solid var(--steel2);
+  border-radius: var(--radius-lg); padding: 2rem;
+  min-width: 320px;
+  animation: slideInResult 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.lookup-result-card h4 {
+  font-family: var(--font-cond); font-weight: 700;
+  font-size: 1.2rem; margin-bottom: 1.5rem;
+}
+.lookup-loading {
+  display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+  min-width: 320px; padding: 3rem 2rem; color: var(--text-muted);
+  background: var(--dark2); border: 1px solid var(--steel2); border-radius: var(--radius-lg);
+}
+.lookup-loading .spinner {
+  border-color: rgba(255,255,255,0.2); border-top-color: var(--yellow);
+}
+@keyframes slideInResult {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.status-badge {
+  display: inline-block; padding: 0.3rem 1rem;
+  border-radius: 100px; font-family: var(--font-cond);
+  font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.status-pending { background: rgba(255,165,0,0.2); color: orange; }
+.status-confirmed { background: rgba(255,208,0,0.2); color: var(--yellow); }
+.status-in_progress { background: rgba(0,100,255,0.2); color: #6699ff; }
+.status-completed { background: rgba(0,201,122,0.2); color: var(--success); }
+.status-cancelled { background: rgba(255,69,69,0.2); color: var(--error); }
+.lookup-err {
+  min-width: 320px;
+  text-align: center; padding: 2rem;
+  color: var(--text-muted); font-size: 0.95rem;
+  background: var(--dark2); border: 1px solid var(--steel2); border-radius: var(--radius-lg);
+}
+
+/* Below ~860px there isn't room for two columns side by side — stack
+   instead, with the result panel sliding/fading up under the form. */
+@media (max-width: 860px) {
+  .lookup-box { flex-direction: column; align-items: stretch; gap: 1.5rem; }
+  .lookup-form-col { flex: 1 1 auto; width: 100%; }
+  .lookup-header { text-align: center; }
+  .lookup-header p { margin: 0.8rem auto 0; max-width: 480px; }
+  .lookup-result-col {
+    flex: 0 0 auto; width: 100%; max-height: 0;
+    transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease 0.1s;
+  }
+  .lookup-box.has-result .lookup-result-col { max-height: 900px; }
+  .lookup-result-card, .lookup-loading, .lookup-err { min-width: 0; }
+  @keyframes slideInResult {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* ── Cancel Booking Button (user lookup) ── */
+.btn-cancel-booking {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border: 2px solid #e55;
+  border-radius: 8px;
+  background: transparent;
+  color: #e55;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  letter-spacing: 0.02em;
+}
+.btn-cancel-booking:hover:not(:disabled) {
+  background: #e55;
+  color: #fff;
+}
+.btn-cancel-booking:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
